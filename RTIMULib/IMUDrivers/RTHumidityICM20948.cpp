@@ -42,7 +42,7 @@ bool RTHumidityICM20948::humidityInit()
 bool RTHumidityICM20948::humidityRead(RTIMU_DATA& data)
 {
     unsigned char temp_out_h, temp_out_l;
-    uint16_t temp_out;
+    int16_t temp_out;
 
 
     data.humidityValid = false;
@@ -54,7 +54,7 @@ bool RTHumidityICM20948::humidityRead(RTIMU_DATA& data)
     if (!m_settings->HALRead(m_humidityAddr, ICM20948_TEMP_OUT_L, 1, &temp_out_l, "Failed to read ICM20948 temperature low"))
         return false;
 
-    temp_out = (temp_out_h << 8) | (temp_out_l);
+    temp_out = static_cast<int16_t>((temp_out_h << 8) | temp_out_l);
 
 
     m_temperature = ((temp_out - ICM20948_ROOM_TEMP_OFFSET) / ICM20948_TEMP_SENSITIVITY) + 21.0;
