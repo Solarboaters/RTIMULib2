@@ -67,8 +67,7 @@ void FusionMahony::newIMUData(RTIMU_DATA& data, const RTIMUSettings *settings)
 
         m_firstTime = false;
     } else {
-        RTFLOAT timeDelta = (RTFLOAT)(data.timestamp - m_lastFusionTime) / (RTFLOAT)1000000;
-        m_lastFusionTime = data.timestamp;
+        RTFLOAT timeDelta = fusionTimeDelta(data.timestamp);
         if (timeDelta <= 0)
             return;
 
