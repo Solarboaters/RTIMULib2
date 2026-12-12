@@ -116,6 +116,8 @@ void FusionMahony::newIMUData(RTIMU_DATA& data, const RTIMUSettings *settings)
 // Header files
 
 #include <math.h>
+#include <stdint.h>
+#include <string.h>
 
 //---------------------------------------------------------------------------------------------------
 // Definitions
@@ -318,9 +320,10 @@ void FusionMahony::MahonyAHRSupdateIMU(float gx, float gy, float gz, float ax, f
 static float invSqrt(float x) {
 	float halfx = 0.5f * x;
 	float y = x;
-	long i = *(long*)&y;
+	uint32_t i;
+	memcpy(&i, &y, sizeof(i));
 	i = 0x5f3759df - (i>>1);
-	y = *(float*)&i;
+	memcpy(&y, &i, sizeof(y));
 	y = y * (1.5f - (halfx * y * y));
 	return y;
 }
